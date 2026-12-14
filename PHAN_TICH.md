@@ -45,10 +45,10 @@ Trả về drivers[k:] + drivers[:k]
 
 | Kích thước | Giải pháp 1 (giây) | Giải pháp 2 (giây) | Số thao tác GP1 | Số thao tác GP2 |
 |---|---|---|---|---|
-|10 | | | |n |2
-|1000 | | |n |2 |
-|10000 | | |n |2 |
-|100000 | | |n |2 |
+|10 |0.00000188 |0.00000066 |n |2 |
+|1000 | 0.00015741  |0.00001488 |n |2 |
+|10000 |0.00151638 |0.00014418 |n |2 |
+|100000 |0.02054842 |0.00326398 |n |2 |
 
 
 Phiên bản Python và máy đo:python 3.14 windown 11
@@ -66,13 +66,23 @@ Phiên bản Python và máy đo:python 3.14 windown 11
 Giải pháp được chọn và lý do: 2 vì ngắn gọn, dễ bảo trì 
 
 ## 6. Chạy tay
+Giải pháp 1:
+Bước	i	Công thức	        Phần tử được thêm
+1	    0	(0 + 2) % 5 = 2	        Chi
+2	    1	(1 + 2) % 5 = 3	        Dũng
+3	    2	(2 + 2) % 5 = 4	        Em
+4	    3	(3 + 2) % 5 = 0	        An
+5	    4	(4 + 2) % 5 = 1	        Bình
 
-| Bước | Giải pháp 1 | Giải pháp 2 |
-|---|---|---|
-|1	|i = 0 → Chi    |  Lấy drivers[2:]
-|2	|i = 1 → Dũng   |  Lấy drivers[:2]
-|3	|i = 2 → Em	    |  Ghép hai phần
-|4	|i = 3 → An	    |  Hoàn thành
-|5	|i = 4 → Bình	|  Hoàn thành
+Kết quả : ["Chi", "Dũng", "Em", "An", "Bình"]
+
+Giải pháp 2:
+Bước	Thao tác	Kết quả
+1	drivers[2:]	"[""Chi"", ""Dũng"", ""Em""]"
+2	drivers[:2]	"[""An"", ""Bình""]"
+3	Ghép hai danh sách	"[""Chi"", ""Dũng"", ""Em"", ""An"", ""Bình""]"
+
+Kết quả : ["Chi", "Dũng", "Em", "An", "Bình"]
+
 
 Số tham chiếu phải dịch: giải pháp 1 : n, giải pháp 2: 2 lần cắt danh sách và 1 lần ghép danh sách.
